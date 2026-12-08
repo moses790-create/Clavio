@@ -134,7 +134,8 @@ fun NotesVaultScreen(
             item {
                 Surface(
                     shape = RoundedCornerShape(18.dp),
-                    color = MidnightNavy,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Row(

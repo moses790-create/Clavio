@@ -2,38 +2,33 @@ package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Clavio Brand Palette — Deep Midnight Navy, Warm Coral-Orange, Luminous Indigo
-val MidnightNavy = Color(0xFF0F172A)
-val DeepSlate = Color(0xFF1E293B)
-val MidnightCard = Color(0xFF162036)
-val MidnightCanvas = Color(0xFF0B1120)
+// Official Clavio Brand Color Palette
+val MidnightNavy = Color(0xFF0B192C)       // Dark Navy Background (#0B192C)
+val MidnightCanvas = Color(0xFF0B192C)     // Deep Canvas
+val DeepNavySurface = Color(0xFF13243D)    // Surface / Card Backgrounds (#13243D)
+val MidnightCard = Color(0xFF13243D)       // Alias for card surfaces
+val DeepSlate = Color(0xFF1B3152)          // Elevated controls & chips
+val NavyOutline = Color(0xFF284369)        // Crisp hairline borders on navy
+val NavyOutlineSubtle = Color(0xFF1E3556)
 
-val CoralPrimary = Color(0xFFE85535)
-val CoralBright = Color(0xFFFF6B4A)
-val CoralSoftContainer = Color(0xFFFFEAE4)
-val CoralDarkContainer = Color(0xFF4A1D13)
+val CoralPrimary = Color(0xFFF06A38)       // Official Primary Coral-Orange (#F06A38)
+val CoralBright = Color(0xFFF26430)        // Vibrant Coral-Orange highlight (#F26430)
+val CoralSoftContainer = Color(0xFF3E221D) // Warm coral-tinted dark container
+val CoralOnContainer = Color(0xFFFFD8C9)
 
-val IndigoAccent = Color(0xFF4F46E5)
-val IndigoBright = Color(0xFF818CF8)
-val IndigoSoftContainer = Color(0xFFE8E9FF)
-val IndigoDarkContainer = Color(0xFF23255E)
+val SparkWhite = Color(0xFFFFFFFF)         // Official Secondary / Spark Accent (#FFFFFF)
+val IndigoAccent = Color(0xFF6366F1)       // Subtle supporting academic indigo
+val IndigoBright = Color(0xFF93A5FF)
+val IndigoSoftContainer = Color(0xFF1C2E52)
+val IndigoDarkContainer = Color(0xFF1E3156)
 
-val WarmAmber = Color(0xFFF59E0B)
+val WarmAmber = Color(0xFFFBBF24)
 val WarmAmberSoft = Color(0xFFFEF3C7)
-val EmeraldSuccess = Color(0xFF10B981)
+val EmeraldSuccess = Color(0xFF34D399)
 val EmeraldSoft = Color(0xFFD1FAE5)
-val CrimsonError = Color(0xFFDC2626)
-val CrimsonSoft = Color(0xFFFEE2E2)
+val CrimsonError = Color(0xFFF87171)
+val CrimsonSoft = Color(0xFF4C161A)
 
-// Light editorial surfaces
-val LightBackground = Color(0xFFF8F9FC)
-val LightSurface = Color(0xFFFFFFFF)
-val LightSurfaceVariant = Color(0xFFEEF1F7)
-val LightOutline = Color(0xFFD7DFEB)
-val LightOnSurface = Color(0xFF0F172A)
-val LightOnSurfaceVariant = Color(0xFF475569)
-
-// Dark midnight surfaces
-val DarkOutline = Color(0xFF2B3952)
-val DarkOnSurface = Color(0xFFF1F5F9)
-val DarkOnSurfaceVariant = Color(0xFF94A3B8)
+// Text hierarchy on Midnight / Deep Navy
+val OnNavyPrimary = Color(0xFFFFFFFF)
+val OnNavySecondary = Color(0xFFB4C5DC)

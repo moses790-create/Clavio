@@ -51,17 +51,19 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.auth.attemptAutoSignIn
 import com.example.auth.onGoogleSignInClicked
-import com.example.ui.components.ClavioWordmark
-import com.example.ui.theme.CoralBright
-import com.example.ui.theme.DeepSlate
-import com.example.ui.theme.IndigoBright
-import com.example.ui.theme.MidnightCanvas
+import com.example.ui.components.ClavioCenteredBrandLockup
+import com.example.ui.theme.CoralPrimary
+import com.example.ui.theme.DeepNavySurface
 import com.example.ui.theme.MidnightNavy
+import com.example.ui.theme.NavyOutline
+import com.example.ui.theme.OnNavySecondary
+import com.example.ui.theme.SparkWhite
 
 @Composable
 fun AuthScreen(
@@ -93,11 +95,7 @@ fun AuthScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(MidnightNavy, MidnightCanvas)
-                )
-            )
+            .background(MidnightNavy)
             .statusBarsPadding()
             .navigationBarsPadding(),
         contentAlignment = Alignment.TopCenter
@@ -107,22 +105,17 @@ fun AuthScreen(
                 .fillMaxSize()
                 .widthIn(max = 600.dp)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ClavioWordmark(
-                logoSize = 44.dp,
-                showSubtitle = true,
-                onDarkSurface = true
-            )
-
             // Editorial Hero Illustration
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(210.dp)
+                    .height(190.dp)
                     .clip(RoundedCornerShape(24.dp))
-                    .background(DeepSlate)
+                    .background(DeepNavySurface)
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.img_clavio_hero_1796742542547),
@@ -137,7 +130,7 @@ fun AuthScreen(
                             Brush.verticalGradient(
                                 colors = listOf(
                                     Color.Transparent,
-                                    MidnightNavy.copy(alpha = 0.85f)
+                                    MidnightNavy.copy(alpha = 0.88f)
                                 )
                             )
                         )
@@ -148,78 +141,43 @@ fun AuthScreen(
                         .padding(16.dp)
                 ) {
                     Surface(
-                        color = CoralBright.copy(alpha = 0.22f),
+                        color = CoralPrimary.copy(alpha = 0.22f),
                         shape = RoundedCornerShape(50),
-                        border = BorderStroke(1.dp, CoralBright.copy(alpha = 0.55f))
+                        border = BorderStroke(1.dp, CoralPrimary.copy(alpha = 0.6f))
                     ) {
                         Text(
                             text = "BUILT FOR INDIAN COLLEGE STUDENTS",
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                            color = Color(0xFFFFD8CE),
+                            color = SparkWhite,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
-                        text = "Ace CAT 1, CAT 2 & Semester Exams with Gemini",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = Color.White
+                        text = "Ace CAT 1, CAT 2 & Semester Exams",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = SparkWhite
                     )
                 }
             }
 
-            Text(
-                text = "Your private AI tutor, unit-wise Notes Vault, Exam Planner, and MCQ Practice engine for Arts, Science & Engineering undergraduates.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFFCBD5E1)
+            // Official Clavio wordmark logo cleanly above login actions with subtitle "AI Study Companion"
+            ClavioCenteredBrandLockup(
+                wordmarkHeight = 52.dp,
+                subtitle = "AI Study Companion"
             )
 
-            // Feature highlights 2x2 grid
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    FeatureTile(
-                        icon = Icons.Rounded.AutoAwesome,
-                        title = "AI Study Tutor",
-                        caption = "Syllabus-aware exam answers",
-                        accent = CoralBright,
-                        modifier = Modifier.weight(1f)
-                    )
-                    FeatureTile(
-                        icon = Icons.Rounded.MenuBook,
-                        title = "Notes Vault",
-                        caption = "AI summaries & formulas",
-                        accent = IndigoBright,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    FeatureTile(
-                        icon = Icons.Rounded.CalendarMonth,
-                        title = "Exam Planner",
-                        caption = "CAT / Sem countdowns & tasks",
-                        accent = Color(0xFF38BDF8),
-                        modifier = Modifier.weight(1f)
-                    )
-                    FeatureTile(
-                        icon = Icons.Rounded.Quiz,
-                        title = "Practice Quiz",
-                        caption = "Timed MCQs & weak topics",
-                        accent = Color(0xFF34D399),
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
+            Text(
+                text = "Your private Gemini tutor, unit-wise Notes Vault, Exam Planner, and Practice Quiz engine for Arts, Science & Engineering undergraduates.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = OnNavySecondary,
+                textAlign = TextAlign.Center
+            )
 
             if (authError != null) {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
-                    color = Color(0xFF450A0A),
+                    color = Color(0xFF4C161A),
                     border = BorderStroke(1.dp, Color(0xFFF87171))
                 ) {
                     Text(
@@ -232,8 +190,6 @@ fun AuthScreen(
                     )
                 }
             }
-
-            Spacer(modifier = Modifier.height(4.dp))
 
             Button(
                 onClick = {
@@ -259,8 +215,8 @@ fun AuthScreen(
                 enabled = !isSigningIn && !isCheckingSession,
                 shape = RoundedCornerShape(16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = CoralBright,
-                    contentColor = Color.White
+                    containerColor = CoralPrimary,
+                    contentColor = SparkWhite
                 ),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -270,7 +226,7 @@ fun AuthScreen(
                 if (isSigningIn || isCheckingSession) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(22.dp),
-                        color = Color.White,
+                        color = SparkWhite,
                         strokeWidth = 2.5.dp
                     )
                     Spacer(modifier = Modifier.width(10.dp))
@@ -286,6 +242,48 @@ fun AuthScreen(
                 }
             }
 
+            // Feature highlights 2x2 grid on Deep Navy surfaces (#13243D)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    FeatureTile(
+                        icon = Icons.Rounded.AutoAwesome,
+                        title = "AI Study Tutor",
+                        caption = "Syllabus-aware exam answers",
+                        accent = CoralPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    FeatureTile(
+                        icon = Icons.Rounded.MenuBook,
+                        title = "Notes Vault",
+                        caption = "AI summaries & formulas",
+                        accent = SparkWhite,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    FeatureTile(
+                        icon = Icons.Rounded.CalendarMonth,
+                        title = "Exam Planner",
+                        caption = "CAT / Sem countdowns & tasks",
+                        accent = CoralPrimary,
+                        modifier = Modifier.weight(1f)
+                    )
+                    FeatureTile(
+                        icon = Icons.Rounded.Quiz,
+                        title = "Practice Quiz",
+                        caption = "Timed MCQs & weak topics",
+                        accent = SparkWhite,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
@@ -294,14 +292,14 @@ fun AuthScreen(
                 Icon(
                     imageVector = Icons.Rounded.Shield,
                     contentDescription = null,
-                    tint = Color(0xFF94A3B8),
+                    tint = OnNavySecondary,
                     modifier = Modifier.size(15.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Private cloud sync · Free ₹0 plan & Pro ₹19/mo",
+                    text = "ClavioAIC.in · Free ₹0 plan & Pro ₹19/mo",
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF94A3B8)
+                    color = OnNavySecondary
                 )
             }
         }
@@ -319,8 +317,8 @@ private fun FeatureTile(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = DeepSlate.copy(alpha = 0.8f),
-        border = BorderStroke(1.dp, Color(0xFF334155))
+        color = DeepNavySurface,
+        border = BorderStroke(1.dp, NavyOutline)
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -335,12 +333,12 @@ private fun FeatureTile(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
-                color = Color.White
+                color = SparkWhite
             )
             Text(
                 text = caption,
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF94A3B8)
+                color = OnNavySecondary
             )
         }
     }

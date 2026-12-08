@@ -1,66 +1,42 @@
 package com.example.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-private val ClavioLightColors = lightColorScheme(
+private val ClavioBrandColorScheme = darkColorScheme(
     primary = CoralPrimary,
-    onPrimary = Color.White,
+    onPrimary = SparkWhite,
     primaryContainer = CoralSoftContainer,
-    onPrimaryContainer = Color(0xFF7C1D0B),
-    secondary = IndigoAccent,
-    onSecondary = Color.White,
-    secondaryContainer = IndigoSoftContainer,
-    onSecondaryContainer = Color(0xFF1E1B4B),
-    tertiary = MidnightNavy,
-    onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFE2E8F0),
-    onTertiaryContainer = MidnightNavy,
-    background = LightBackground,
-    onBackground = LightOnSurface,
-    surface = LightSurface,
-    onSurface = LightOnSurface,
-    surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = LightOnSurfaceVariant,
-    outline = LightOutline,
-    outlineVariant = Color(0xFFE2E8F0),
-    error = CrimsonError,
-    onError = Color.White,
-    errorContainer = CrimsonSoft,
-    onErrorContainer = Color(0xFF7F1D1D)
-)
-
-private val ClavioDarkColors = darkColorScheme(
-    primary = CoralBright,
-    onPrimary = Color(0xFF280802),
-    primaryContainer = CoralDarkContainer,
-    onPrimaryContainer = Color(0xFFFFD6CC),
-    secondary = IndigoBright,
-    onSecondary = Color(0xFF0E103B),
-    secondaryContainer = IndigoDarkContainer,
-    onSecondaryContainer = Color(0xFFE0E7FF),
-    tertiary = WarmAmber,
-    onTertiary = MidnightNavy,
-    tertiaryContainer = Color(0xFF3A2A0A),
-    onTertiaryContainer = WarmAmberSoft,
-    background = MidnightCanvas,
-    onBackground = DarkOnSurface,
-    surface = MidnightCard,
-    onSurface = DarkOnSurface,
+    onPrimaryContainer = CoralOnContainer,
+    secondary = SparkWhite,
+    onSecondary = MidnightNavy,
+    secondaryContainer = DeepSlate,
+    onSecondaryContainer = SparkWhite,
+    tertiary = CoralBright,
+    onTertiary = SparkWhite,
+    tertiaryContainer = Color(0xFF223656),
+    onTertiaryContainer = SparkWhite,
+    background = MidnightNavy,
+    onBackground = OnNavyPrimary,
+    surface = DeepNavySurface,
+    onSurface = OnNavyPrimary,
     surfaceVariant = DeepSlate,
-    onSurfaceVariant = DarkOnSurfaceVariant,
-    outline = DarkOutline,
-    outlineVariant = Color(0xFF1E293B),
-    error = Color(0xFFF87171),
-    onError = Color(0xFF450A0A),
-    errorContainer = Color(0xFF5C1515),
+    onSurfaceVariant = OnNavySecondary,
+    surfaceContainerLowest = MidnightNavy,
+    surfaceContainerLow = Color(0xFF0F2036),
+    surfaceContainer = DeepNavySurface,
+    surfaceContainerHigh = Color(0xFF182C4A),
+    surfaceContainerHighest = DeepSlate,
+    outline = NavyOutline,
+    outlineVariant = NavyOutlineSubtle,
+    error = CrimsonError,
+    onError = Color(0xFF3B090C),
+    errorContainer = CrimsonSoft,
     onErrorContainer = Color(0xFFFEE2E2)
 )
 
@@ -74,13 +50,10 @@ val ClavioShapes = Shapes(
 
 @Composable
 fun ClavioTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) ClavioDarkColors else ClavioLightColors
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = ClavioBrandColorScheme,
         typography = ClavioTypography,
         shapes = ClavioShapes,
         content = content

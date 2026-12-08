@@ -2,14 +2,20 @@ package com.example
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -49,6 +55,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -63,7 +70,9 @@ import com.example.auth.signOutUser
 import com.example.data.ClavioAiService
 import com.example.data.ClavioRepository
 import com.example.firebase.configureAppCheck
-import com.example.ui.components.ClavioWordmark
+import com.example.ui.components.ClavioCenteredBrandLockup
+import com.example.ui.components.ClavioLogoMark
+import com.example.ui.components.ClavioOfficialWordmark
 import com.example.ui.components.PlanBadge
 import com.example.ui.components.UpgradeToProModal
 import com.example.ui.screens.AiTutorScreen
@@ -74,11 +83,14 @@ import com.example.ui.screens.PracticeQuizScreen
 import com.example.ui.screens.ProfileAndPlansScreen
 import com.example.ui.screens.ProgressTrackerScreen
 import com.example.ui.theme.ClavioTheme
+import com.example.ui.theme.DeepNavySurface
+import com.example.ui.theme.MidnightNavy
 import com.example.viewmodel.ClavioViewModel
 import com.example.viewmodel.DataState
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
+import kotlinx.coroutines.delay
 
 enum class ClavioTab(
     val label: String,
@@ -100,7 +112,10 @@ class MainActivity : ComponentActivity() {
         // STEP 1: Configure App Check with launch intent BEFORE Compose UI, ViewModels, or Firebase calls
         configureAppCheck(this, intent)
 
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
 
         setContent {
             ClavioTheme {
@@ -118,6 +133,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun ClavioAppRoot() {
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
+    var showSplash by rememberSaveable { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        delay(850L)
+        showSplash = false
+    }
 
     DisposableEffect(Unit) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
@@ -127,12 +148,32 @@ private fun ClavioAppRoot() {
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    if (currentUser == null) {
-        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
-    } else {
-        val uid = currentUser!!.uid
-        key(uid) {
-            AuthenticatedClavioShell(currentUserId = uid)
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (currentUser == null) {
+            AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+        } else {
+            val uid = currentUser!!.uid
+            key(uid) {
+                AuthenticatedClavioShell(currentUserId = uid)
+            }
+        }
+
+        // Branded Splash Overlay with prominent centered official Clavio logo on #0B192C navy
+        AnimatedVisibility(
+            visible = showSplash,
+            exit = fadeOut()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MidnightNavy),
+                contentAlignment = Alignment.Center
+            ) {
+                ClavioCenteredBrandLockup(
+                    wordmarkHeight = 64.dp,
+                    subtitle = "AI Study Companion"
+                )
+            }
         }
     }
 }
@@ -228,13 +269,11 @@ private fun AuthenticatedClavioShell(currentUserId: String) {
                 topBar = {
                     TopAppBar(
                         colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.background
+                            containerColor = MidnightNavy
                         ),
                         title = {
-                            ClavioWordmark(
-                                logoSize = 34.dp,
-                                showSubtitle = false,
-                                onDarkSurface = false
+                            ClavioOfficialWordmark(
+                                height = 28.dp
                             )
                         },
                         actions = {
@@ -257,7 +296,9 @@ private fun AuthenticatedClavioShell(currentUserId: String) {
                 },
                 bottomBar = {
                     if (!useNavRail) {
-                        NavigationBar {
+                        NavigationBar(
+                            containerColor = DeepNavySurface
+                        ) {
                             ClavioTab.entries.forEach { tab ->
                                 val selected = currentTab == tab
                                 NavigationBarItem(
@@ -283,7 +324,23 @@ private fun AuthenticatedClavioShell(currentUserId: String) {
                         .padding(innerPadding)
                 ) {
                     if (useNavRail) {
-                        NavigationRail {
+                        NavigationRail(
+                            containerColor = DeepNavySurface,
+                            header = {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    modifier = Modifier.padding(vertical = 8.dp)
+                                ) {
+                                    ClavioLogoMark(size = 38.dp)
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "clavio",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        ) {
                             ClavioTab.entries.forEach { tab ->
                                 val selected = currentTab == tab
                                 NavigationRailItem(

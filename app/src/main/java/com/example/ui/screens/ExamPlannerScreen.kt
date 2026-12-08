@@ -160,7 +160,8 @@ fun ExamPlannerScreen(
                         items(upcomingExams.take(6), key = { it.first.id }) { (unit, daysLeft) ->
                             Surface(
                                 shape = RoundedCornerShape(16.dp),
-                                color = MidnightNavy,
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 modifier = Modifier.width(178.dp)
                             ) {
                                 Column(

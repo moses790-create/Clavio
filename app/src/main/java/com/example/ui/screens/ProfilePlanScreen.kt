@@ -55,11 +55,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.data.PlanLimits
 import com.example.data.StudentProfile
+import com.example.ui.components.ClavioCenteredBrandLockup
+import com.example.ui.components.ClavioWordmark
 import com.example.ui.theme.CoralBright
+import com.example.ui.theme.CoralPrimary
+import com.example.ui.theme.DeepNavySurface
 import com.example.ui.theme.EmeraldSuccess
-import com.example.ui.theme.IndigoAccent
-import com.example.ui.theme.IndigoBright
 import com.example.ui.theme.MidnightNavy
+import com.example.ui.theme.NavyOutline
+import com.example.ui.theme.OnNavySecondary
+import com.example.ui.theme.SparkWhite
 import com.example.ui.theme.WarmAmber
 
 private val DEGREE_PRESETS = listOf(
@@ -93,9 +98,17 @@ fun ProfileAndPlansScreen(
     val isPro = profile?.isProPlan() == true
 
     Scaffold(
+        containerColor = MidnightNavy,
         topBar = {
             TopAppBar(
-                title = { Text("Profile & Plans") },
+                title = {
+                    ClavioWordmark(
+                        wordmarkHeight = 22.dp,
+                        showBadge = true,
+                        badgeSize = 32.dp,
+                        subtitle = "Profile & Plans"
+                    )
+                },
                 navigationIcon = {
                     IconButton(
                         onClick = onBack,
@@ -129,17 +142,18 @@ fun ProfileAndPlansScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            // Current Plan & Daily Quota Card
+            // Current Plan & Daily Quota Card on Deep Navy surface (#13243D)
             Surface(
                 shape = RoundedCornerShape(22.dp),
-                color = MidnightNavy,
+                color = DeepNavySurface,
+                border = BorderStroke(1.dp, NavyOutline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier
                         .background(
                             Brush.linearGradient(
-                                listOf(MidnightNavy, Color(0xFF1A2444))
+                                listOf(DeepNavySurface, Color(0xFF1A3154))
                             )
                         )
                         .padding(18.dp),
@@ -154,18 +168,18 @@ fun ProfileAndPlansScreen(
                             Text(
                                 text = "CURRENT SUBSCRIPTION",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = Color(0xFF94A3B8)
+                                color = OnNavySecondary
                             )
                             Text(
                                 text = if (isPro) "Clavio Pro · ₹19/mo" else "Clavio Free · ₹0/mo",
                                 style = MaterialTheme.typography.headlineSmall,
-                                color = Color.White
+                                color = SparkWhite
                             )
                         }
                         Surface(
                             shape = RoundedCornerShape(50),
-                            color = if (isPro) WarmAmber.copy(alpha = 0.2f) else IndigoAccent.copy(alpha = 0.25f),
-                            border = BorderStroke(1.dp, if (isPro) WarmAmber else IndigoBright)
+                            color = if (isPro) WarmAmber.copy(alpha = 0.2f) else CoralPrimary.copy(alpha = 0.22f),
+                            border = BorderStroke(1.dp, if (isPro) WarmAmber else CoralPrimary)
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -175,13 +189,13 @@ fun ProfileAndPlansScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.WorkspacePremium,
                                     contentDescription = null,
-                                    tint = if (isPro) WarmAmber else IndigoBright,
+                                    tint = if (isPro) WarmAmber else SparkWhite,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
                                     text = if (isPro) "ACTIVE PRO" else "FREE TIER",
                                     style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
-                                    color = if (isPro) WarmAmber else IndigoBright
+                                    color = if (isPro) WarmAmber else SparkWhite
                                 )
                             }
                         }
@@ -411,8 +425,8 @@ private fun QuotaMeterRow(
                 .fillMaxWidth()
                 .height(6.dp)
                 .clip(RoundedCornerShape(4.dp)),
-            color = if (isPro) EmeraldSuccess else if (used >= max) CoralBright else IndigoBright,
-            trackColor = Color(0xFF334155)
+            color = if (isPro) EmeraldSuccess else if (used >= max) CoralBright else CoralPrimary,
+            trackColor = Color(0xFF284369)
         )
     }
 }
@@ -433,10 +447,10 @@ private fun PlanCompareCard(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(18.dp),
-        color = if (highlighted) MidnightNavy else MaterialTheme.colorScheme.surface,
+        color = if (highlighted) Color(0xFF182C4C) else DeepNavySurface,
         border = BorderStroke(
             width = if (highlighted) 1.5.dp else 1.dp,
-            color = if (highlighted) CoralBright else MaterialTheme.colorScheme.outlineVariant
+            color = if (highlighted) CoralPrimary else NavyOutline
         )
     ) {
         Column(
@@ -446,12 +460,12 @@ private fun PlanCompareCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = if (highlighted) Color.White else MaterialTheme.colorScheme.onSurface
+                color = SparkWhite
             )
             Text(
                 text = price,
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = if (highlighted) CoralBright else MaterialTheme.colorScheme.secondary
+                color = if (highlighted) CoralPrimary else SparkWhite
             )
             perks.forEach { perk ->
                 Row(
@@ -461,7 +475,7 @@ private fun PlanCompareCard(
                     Icon(
                         imageVector = Icons.Rounded.CheckCircle,
                         contentDescription = null,
-                        tint = if (highlighted) IndigoBright else EmeraldSuccess,
+                        tint = if (highlighted) CoralPrimary else EmeraldSuccess,
                         modifier = Modifier
                             .padding(top = 2.dp)
                             .size(14.dp)
@@ -469,7 +483,7 @@ private fun PlanCompareCard(
                     Text(
                         text = perk,
                         style = MaterialTheme.typography.bodySmall,
-                        color = if (highlighted) Color(0xFFE2E8F0) else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = OnNavySecondary
                     )
                 }
             }
@@ -479,7 +493,7 @@ private fun PlanCompareCard(
                 enabled = enabled,
                 shape = RoundedCornerShape(12.dp),
                 colors = if (highlighted) {
-                    ButtonDefaults.buttonColors(containerColor = CoralBright, contentColor = Color.White)
+                    ButtonDefaults.buttonColors(containerColor = CoralPrimary, contentColor = SparkWhite)
                 } else {
                     ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -513,18 +527,31 @@ fun OnboardingProfilePromptCard(
 
     Surface(
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+        color = DeepNavySurface,
+        border = BorderStroke(1.5.dp, CoralPrimary.copy(alpha = 0.55f)),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MidnightNavy)
+                    .padding(vertical = 14.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                ClavioCenteredBrandLockup(
+                    wordmarkHeight = 40.dp,
+                    subtitle = "AI Study Companion"
+                )
+            }
             Text(
                 text = "Personalize Clavio for your degree",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
+                color = CoralPrimary
             )
             Text(
                 text = "Add your college, department, and semester so Gemini tailors answers and quizzes to your Indian university syllabus.",

@@ -338,7 +338,8 @@ fun PracticeQuizScreen(
                 // Header & Timer bar
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = MidnightNavy,
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(

@@ -85,18 +85,19 @@ fun ProgressTrackerScreen(
             }
         }
 
-        // Hero Readiness Summary Card
+        // Hero Readiness Summary Card on Deep Navy surface (#13243D)
         item {
             Surface(
                 shape = RoundedCornerShape(24.dp),
-                color = MidnightNavy,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier
                         .background(
                             Brush.linearGradient(
-                                listOf(MidnightNavy, Color(0xFF1A2547))
+                                listOf(MaterialTheme.colorScheme.surface, Color(0xFF1A3154))
                             )
                         )
                         .padding(18.dp),

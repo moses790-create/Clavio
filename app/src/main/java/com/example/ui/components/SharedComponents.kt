@@ -244,22 +244,7 @@ fun UpgradeToProModal(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        Brush.linearGradient(listOf(MidnightNavy, IndigoAccent))
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.WorkspacePremium,
-                    contentDescription = "Clavio Pro",
-                    tint = WarmAmber,
-                    modifier = Modifier.size(30.dp)
-                )
-            }
+            ClavioLogoMark(size = 54.dp)
         },
         title = {
             Text(
