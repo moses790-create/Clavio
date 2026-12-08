@@ -1,0 +1,6 @@
+{
+  "name": "Clavio",
+  "description": "AI Study Companion for Indian college students with Gemini tutoring, Notes Vault, Exam Planner, Practice Quizzes, and Progress Tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

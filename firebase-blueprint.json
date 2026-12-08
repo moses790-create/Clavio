@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private student profile with academic details, subscription tier, and daily AI usage counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "fullName": { "type": "string", "description": "Student display name (1-80 chars)." },
+        "email": { "type": "string", "description": "Student email address from Google Sign-In." },
+        "college": { "type": "string", "description": "College or university name." },
+        "degreeDepartment": { "type": "string", "description": "Degree and department (e.g., B.Tech CSE, B.Sc Physics, B.A. Economics)." },
+        "semester": { "type": "integer", "description": "Current semester (1-12)." },
+        "planTier": { "type": "string", "enum": ["free", "pro"], "description": "Subscription plan tier." },
+        "tutorQueriesUsed": { "type": "integer", "description": "Daily AI tutor queries used (max 5 on free)." },
+        "summariesUsed": { "type": "integer", "description": "Daily AI unit summaries generated (max 2 on free)." },
+        "quizzesUsed": { "type": "integer", "description": "Daily AI practice quizzes generated (max 2 on free)." },
+        "lastResetDate": { "type": "string", "description": "Local YYYY-MM-DD date of last daily quota reset." },
+        "onboardingDone": { "type": "boolean", "description": "Whether student completed initial academic profile setup." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "email",
+        "college",
+        "degreeDepartment",
+        "semester",
+        "planTier",
+        "tutorQueriesUsed",
+        "summariesUsed",
+        "quizzesUsed",
+        "lastResetDate",
+        "onboardingDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamUnit": {
+      "title": "ExamUnit",
+      "description": "Exam category, subject, syllabus unit, target exam date, and revision status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "examCategory": { "type": "string", "description": "Exam category such as CAT 1, CAT 2, or Semester Exam." },
+        "subjectName": { "type": "string", "description": "Subject name." },
+        "unitNumber": { "type": "integer", "description": "Syllabus unit number (1-20)." },
+        "unitTitle": { "type": "string", "description": "Syllabus unit title." },
+        "examDate": { "type": "string", "description": "Target exam date in YYYY-MM-DD or empty string." },
+        "syllabusTopics": { "type": "string", "description": "Key syllabus topics in this unit." },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"], "description": "Unit preparation status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "examCategory",
+        "subjectName",
+        "unitNumber",
+        "unitTitle",
+        "examDate",
+        "syllabusTopics",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Subject-wise and unit-wise personal notes, AI-generated summaries, and key formulas.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "subjectName": { "type": "string", "description": "Subject name." },
+        "unitTitle": { "type": "string", "description": "Syllabus unit title." },
+        "title": { "type": "string", "description": "Note heading." },
+        "content": { "type": "string", "description": "Note body or AI-generated explanation/summary." },
+        "keyFormulas": { "type": "string", "description": "Key formulas, definitions, or quick-revision points." },
+        "noteType": { "type": "string", "enum": ["personal", "ai_summary", "ai_tutor"], "description": "Origin of the note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "subjectName",
+        "unitTitle",
+        "title",
+        "content",
+        "keyFormulas",
+        "noteType",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily study tasks linked to subjects, units, and exam dates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "title": { "type": "string", "description": "Task description." },
+        "subjectName": { "type": "string", "description": "Linked subject name." },
+        "unitTitle": { "type": "string", "description": "Linked syllabus unit title." },
+        "examCategory": { "type": "string", "description": "Linked exam category." },
+        "dueDate": { "type": "string", "description": "Due date in YYYY-MM-DD or empty string." },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Task priority." },
+        "completed": { "type": "boolean", "description": "Whether the task is completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subjectName",
+        "unitTitle",
+        "examCategory",
+        "dueDate",
+        "priority",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable completed practice quiz record with answers, scores, and weak topics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "subjectName": { "type": "string", "description": "Quiz subject name." },
+        "unitTitle": { "type": "string", "description": "Quiz unit title." },
+        "totalQuestions": { "type": "integer", "description": "Total number of MCQs in the quiz." },
+        "correctAnswers": { "type": "integer", "description": "Count of correctly answered MCQs." },
+        "scorePercent": { "type": "integer", "description": "Percentage score (0-100)." },
+        "durationSeconds": { "type": "integer", "description": "Time taken in seconds." },
+        "weakTopics": { "type": "array", "description": "List of weak topics identified from incorrect answers." },
+        "questions": { "type": "array", "description": "Recorded MCQs with user selections and explanations." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "subjectName",
+        "unitTitle",
+        "totalQuestions",
+        "correctAnswers",
+        "scorePercent",
+        "durationSeconds",
+        "weakTopics",
+        "questions",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile, plan tier, and daily AI usage counters."
+    },
+    "/profiles/{userId}/exam_categories_units/{unitId}": {
+      "schema": { "$ref": "#/entities/ExamUnit" },
+      "description": "Student exam categories, subjects, syllabus units, and exam dates."
+    },
+    "/profiles/{userId}/notes_vault/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student personal notes, AI summaries, and formulas."
+    },
+    "/profiles/{userId}/study_tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Student study tasks linked to subjects and exams."
+    },
+    "/profiles/{userId}/quiz_history/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Immutable completed practice quiz attempts and weak topic records."
+    }
+  }
+}
