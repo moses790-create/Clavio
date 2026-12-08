@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">Clavio</string>
+    <string name="auth_error_missing_client_id">Google Sign-In configuration is unavailable. Please restart the app and try again.</string>
+    <string name="auth_error_no_activity">Unable to start Google Sign-In right now. Please try again.</string>
+    <string name="auth_error_no_credential">No Google account was found on this device. Add a Google account in device settings and try again.</string>
+    <string name="auth_error_unexpected_credential">Received an unexpected sign-in credential. Please try again.</string>
+    <string name="auth_error_generic">Sign-in failed. Please try again.</string>
 </resources>

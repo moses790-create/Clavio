@@ -9,6 +9,8 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.credentials.exceptions.NoCredentialException
 import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
@@ -17,6 +19,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Co
 import com.google.firebase.Firebase
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -32,6 +35,12 @@ private fun Context.findActivity(): Activity? {
     return null
 }
 
+private fun Context.resolveWebClientId(): String? = try {
+    getString(R.string.default_web_client_id).takeIf { it.isNotBlank() }
+} catch (_: Exception) {
+    null
+}
+
 fun attemptAutoSignIn(
     context: Context,
     credentialManager: CredentialManager,
@@ -43,9 +52,8 @@ fun attemptAutoSignIn(
         onAuthSuccess()
         return
     }
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
+    val clientId = context.resolveWebClientId()
+    if (clientId == null) {
         onUnauthenticated()
         return
     }
@@ -70,7 +78,12 @@ fun attemptAutoSignIn(
             } else {
                 onUnauthenticated()
             }
-        } catch (_: Exception) {
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: NoCredentialException) {
+            onUnauthenticated()
+        } catch (e: Exception) {
+            Log.w("Auth", "Silent auto sign-in unavailable: ${e.message}")
             onUnauthenticated()
         }
     }
@@ -84,10 +97,9 @@ fun onGoogleSignInClicked(
     scope: CoroutineScope,
     onAuthCancelled: () -> Unit = {}
 ) {
-    val clientId = try {
-        context.getString(R.string.default_web_client_id)
-    } catch (_: Exception) {
-        onAuthError("Google Sign-In configuration missing: default_web_client_id not found")
+    val clientId = context.resolveWebClientId()
+    if (clientId == null) {
+        onAuthError(context.getString(R.string.auth_error_missing_client_id))
         return
     }
     val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
@@ -98,7 +110,7 @@ fun onGoogleSignInClicked(
         try {
             val activity = context.findActivity()
             if (activity == null) {
-                onAuthError("Unable to locate Activity context for Google Sign-In.")
+                onAuthError(context.getString(R.string.auth_error_no_activity))
                 return@launch
             }
             val cred = credentialManager.getCredential(activity, request).credential
@@ -109,14 +121,22 @@ fun onGoogleSignInClicked(
                 ).await()
                 onAuthSuccess()
             } else {
-                onAuthError("Unexpected credential type received.")
+                onAuthError(context.getString(R.string.auth_error_unexpected_credential))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: GetCredentialCancellationException) {
             Log.w("Auth", "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
             onAuthCancelled()
+        } catch (e: NoCredentialException) {
+            Log.w("Auth", "No Google credentials available: ${e.message}", e)
+            onAuthError(context.getString(R.string.auth_error_no_credential))
+        } catch (e: GetCredentialException) {
+            Log.e("Auth", "Google Sign-In credential error", e)
+            onAuthError(e.errorMessage?.toString() ?: context.getString(R.string.auth_error_generic))
         } catch (e: Exception) {
             Log.e("Auth", "Google Sign-In failed", e)
-            onAuthError(e.localizedMessage ?: "Sign in failed. Please try again.")
+            onAuthError(e.localizedMessage ?: context.getString(R.string.auth_error_generic))
         }
     }
 }
