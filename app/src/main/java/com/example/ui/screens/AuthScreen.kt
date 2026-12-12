@@ -297,7 +297,7 @@ fun AuthScreen(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "ClavioAIC.in · Free ₹0 plan & Pro ₹19/mo",
+                    text = "ClavioAIC.in",
                     style = MaterialTheme.typography.bodySmall,
                     color = OnNavySecondary
                 )
