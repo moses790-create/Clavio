@@ -27,13 +27,16 @@ jobs:
             cat << 'EOF' > app/src/main/res/values/ci_fallback.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
-              <string name="default_web_client_id" translatable="false">placeholder-web-client-id</string>
+            <string name="default_web_client_id" translatable="false">placeholder</string>
           </resources>
           EOF
           fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+
+      - name: Print Debug SHA-1
+        run: ./gradlew signingReport
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
