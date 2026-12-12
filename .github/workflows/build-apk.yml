@@ -1,4 +1,4 @@
-herename: Build Clavio APK
+name: Build Clavio APK
 
 on:
   workflow_dispatch:
